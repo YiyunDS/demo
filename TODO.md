@@ -257,5 +257,74 @@ Run: python3 demo.py
 
 ---
 
+## 🎬 PART 2: Memory Auto-Backup (Bonus Demo - 5 min)
+
+**Goal:** Demonstrate agent reliability — the agent backs up its own memory
+
+### Why This Matters
+- Agents can lose identity if memory files are lost
+- Auto-backup ensures continuity
+- Shows automation + DevOps skills
+
+### Step 2.1: Check Git Status (1 min)
+```bash
+cd ~/.openclaw/workspace
+git status
+```
+
+### Step 2.2: Initialize Git (if needed) (1 min)
+```bash
+git init
+git add -A
+git commit -m "Initial commit: Agent memory"
+```
+
+### Step 2.3: Add Remote (GitHub) (1 min)
+```bash
+git remote add origin https://github.com/yourusername/agent-memory.git
+git push -u origin main
+```
+
+### Step 2.4: Create Auto-Commit Hook (2 min)
+```bash
+# Create post-commit hook
+cat > .git/hooks/post-commit << 'EOF'
+#!/bin/bash
+git push origin main
+EOF
+chmod +x .git/hooks/post-commit
+
+# Test it
+git add -A
+git commit -m "Test auto-backup"
+```
+
+### Step 2.5: Show Result (1 min)
+- Demonstrate that commits auto-push to GitHub
+- Show GitHub repository with memory files
+- Explain: "Every memory change is preserved"
+
+---
+
+## 🎯 Bonus Talking Points
+
+1. **"This agent can take care of itself"**
+2. **"Memory is backed up automatically to GitHub"**
+3. **"Never lose identity — even if files are corrupted"**
+4. **"Shows automation and reliability"**
+
+---
+
+## 📊 Demo Structure Summary
+
+| Part | Topic | Time | Skills Shown |
+|------|-------|------|--------------|
+| Part 1 | IMDB Sentiment Analysis | 15-19 min | ML, data science |
+| Part 2 | Memory Auto-Backup | 5 min | Automation, DevOps |
+
+**Total Demo Time: ~20-24 minutes**
+
+---
+
 *Created: 2026-01-30*
 *Target: Monday presentation*
